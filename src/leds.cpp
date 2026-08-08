@@ -17,7 +17,8 @@ void Leds::begin() {
 void Leds::off() { strip.clear(); strip.show(); }
 
 void Leds::vu(float level) {
-  if (level < 0) level = 0; if (level > 1) level = 1;
+  if (level < 0) level = 0;
+  if (level > 1) level = 1;
   strip.setBrightness(70);
   int lit = (int)(level * LED_N + 0.5f);
   for (int i = 0; i < LED_N; i++) {
@@ -34,7 +35,8 @@ void Leds::vu(float level) {
 }
 
 void Leds::rainbow(uint8_t phase, float bright) {
-  if (bright < 0) bright = 0; if (bright > 1) bright = 1;
+  if (bright < 0) bright = 0;
+  if (bright > 1) bright = 1;
   strip.setBrightness((uint8_t)(30 + bright * 90));
   for (int i = 0; i < LED_N; i++) {
     uint16_t hue = (uint16_t)((phase * 256) + i * (65536 / LED_N));
